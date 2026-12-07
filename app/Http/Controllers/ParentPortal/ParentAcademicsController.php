@@ -46,12 +46,17 @@ class ParentAcademicsController extends Controller
                 ->where('academic_term_id', $termId)
                 ->get();
 
+            $countableAttendance = $attendance->filter(
+                fn ($row) => ClassAttendance::isCountableStatus($row->status)
+            );
+
             $attendanceSummary = [
-                'present' => $attendance->where('status', 'present')->count(),
-                'absent' => $attendance->where('status', 'absent')->count(),
-                'late' => $attendance->where('status', 'late')->count(),
-                'excused' => $attendance->where('status', 'excused')->count(),
-                'total_days' => $attendance->count(),
+                'present' => $countableAttendance->where('status', 'present')->count(),
+                'absent' => $countableAttendance->where('status', 'absent')->count(),
+                'late' => $countableAttendance->where('status', 'late')->count(),
+                'excused' => $countableAttendance->where('status', 'excused')->count(),
+                'holiday' => $attendance->where('status', 'holiday')->count(),
+                'total_days' => $countableAttendance->count(),
             ];
         }
 
