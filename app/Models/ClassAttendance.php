@@ -6,7 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class ClassAttendance extends Model
 {
-    public const STATUSES = ['present', 'absent', 'late', 'excused'];
+    public const STATUSES = ['present', 'absent', 'late', 'excused', 'holiday'];
+
+    /** Statuses that count toward attendance totals and rates. */
+    public const COUNTABLE_STATUSES = ['present', 'absent', 'late', 'excused'];
 
     protected $table = 'class_attendance';
 
@@ -38,5 +41,15 @@ class ClassAttendance extends Model
     public function statusLabel(): string
     {
         return ucfirst($this->status);
+    }
+
+    public function isCountable(): bool
+    {
+        return in_array($this->status, self::COUNTABLE_STATUSES, true);
+    }
+
+    public static function isCountableStatus(?string $status): bool
+    {
+        return in_array($status, self::COUNTABLE_STATUSES, true);
     }
 }

@@ -529,10 +529,12 @@ class ReportCatalog
         $absent = $records->where('status', 'absent')->count();
         $late = $records->where('status', 'late')->count();
         $excused = $records->where('status', 'excused')->count();
+        $holiday = $records->where('status', 'holiday')->count();
+        $countable = $present + $absent + $late + $excused;
         $total = $records->count();
-        $rate = $total ? round((($present + $late) / $total) * 100) : 0;
+        $rate = $countable ? round((($present + $late) / $countable) * 100) : 0;
 
-        $payload = $this->pack('class-attendance', 'See who was present, absent, late, or excused.', [
+        $payload = $this->pack('class-attendance', 'See who was present, absent, late, excused, or on holiday.', [
             ['key' => 'date', 'label' => 'Date'],
             ['key' => 'class', 'label' => 'Class'],
             ['key' => 'student', 'label' => 'Student'],
@@ -558,6 +560,7 @@ class ReportCatalog
             ['label' => 'Absent', 'value' => number_format($absent)],
             ['label' => 'Late', 'value' => number_format($late)],
             ['label' => 'Excused', 'value' => number_format($excused)],
+            ['label' => 'Holiday', 'value' => number_format($holiday)],
         ], [
             ...$this->dateFilters(),
             $this->classFilter(),
@@ -571,16 +574,19 @@ class ReportCatalog
                     'absent' => 'Absent',
                     'late' => 'Late',
                     'excused' => 'Excused',
+                    'holiday' => 'Holiday',
                 ],
             ],
         ], $values);
 
         $payload['mix'] = [
-            'total' => $total,
+            'total' => $countable,
+            'records' => $total,
             'present' => $present,
             'absent' => $absent,
             'late' => $late,
             'excused' => $excused,
+            'holiday' => $holiday,
             'rate' => $rate,
         ];
 

@@ -97,6 +97,7 @@
     .ac-pill-absent   { background: rgba(239, 68, 68, 0.1);  color: #b91c1c; }
     .ac-pill-late     { background: rgba(245, 158, 11, 0.12); color: #b45309; }
     .ac-pill-excused  { background: rgba(99, 102, 241, 0.1);  color: #4338ca; }
+    .ac-pill-holiday  { background: rgba(14, 165, 233, 0.12); color: #0369a1; }
 
     .ac-pill-homework         { background: rgba(14, 165, 233, 0.1);  color: #0369a1; }
     .ac-pill-class_test       { background: rgba(139, 92, 246, 0.1);  color: #6d28d9; }

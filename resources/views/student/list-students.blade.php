@@ -20,6 +20,16 @@
         min-width: 980px;
     }
 
+    /* Keep avatars visible in table cells; global img { max-width:100%; height:auto }
+       can collapse width/height to 0 on wide table layouts (common on desktop). */
+    .student-list-photo {
+        width: 44px;
+        height: 44px;
+        max-width: 44px;
+        object-fit: cover;
+        flex-shrink: 0;
+    }
+
     .student-list-dataTable-wrapper .table-action-cell {
         position: relative !important;
     }
@@ -185,15 +195,22 @@
                                     <div class="d-flex align-items-center">
                                         @php
                                             $studentPhoto = trim((string) ($student->picture ?? ''));
-                                            $hasStudentPhoto = $studentPhoto !== '' && is_file(public_path($studentPhoto));
+                                            $studentPhoto = ltrim($studentPhoto, '/');
+                                            $hasStudentPhoto = $studentPhoto !== '' && (
+                                                preg_match('#^https?://#i', $studentPhoto) === 1
+                                                || is_file(public_path($studentPhoto))
+                                            );
                                             $studentGender = strtolower(trim((string) $student->gender));
                                             $fallbackPhoto = match (true) {
                                                 in_array($studentGender, ['male', 'm', 'boy'], true) => 'assets/images/avatars/student-male.svg',
                                                 in_array($studentGender, ['female', 'f', 'girl'], true) => 'assets/images/avatars/student-female.svg',
                                                 default => 'assets/images/student-placeholder.svg',
                                             };
+                                            $studentPhotoUrl = $hasStudentPhoto
+                                                ? (\App\Support\MediaUrl::resolve($studentPhoto) ?: asset($studentPhoto))
+                                                : asset($fallbackPhoto);
                                         @endphp
-                                        <img src="{{ asset($hasStudentPhoto ? $studentPhoto : $fallbackPhoto) }}" alt="{{ $student->full_name }}" class="flex-shrink-0 me-12 radius-8" width="44" height="44" style="object-fit:cover;">
+                                        <img src="{{ $studentPhotoUrl }}" alt="{{ $student->full_name }}" class="student-list-photo me-12 radius-8">
                                         <div>
                                             <h6 class="text-md mb-0 fw-medium">{{ $student->full_name }}</h6>
                                         </div>

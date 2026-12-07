@@ -56,12 +56,17 @@ class AttendanceController extends Controller implements HasMiddleware
             ->get()
             ->groupBy('student_id');
 
+        $alreadyMarked = $records->isNotEmpty();
+        $isToday = $date === now()->toDateString();
+
         return view('teacher.attendance', [
             'schoolClass' => $class,
             'students' => $students,
             'date' => $date,
             'records' => $records,
             'monthSummary' => $monthSummary,
+            'alreadyMarked' => $alreadyMarked,
+            'isToday' => $isToday,
             'period' => AcademicPeriodDefaults::forFrontend(),
         ]);
     }
@@ -86,6 +91,11 @@ class AttendanceController extends Controller implements HasMiddleware
             return back()->with('message_error', 'Set a default academic year and term in school settings.');
         }
 
+        $hadExisting = ClassAttendance::query()
+            ->where('school_class_id', $class->id)
+            ->where('date', $request->date)
+            ->exists();
+
         DB::transaction(function () use ($request, $class, $yearId, $termId) {
             foreach ($request->attendance as $row) {
                 ClassAttendance::updateOrCreate(
@@ -105,6 +115,13 @@ class AttendanceController extends Controller implements HasMiddleware
             }
         });
 
-        return back()->with('message_success', 'Attendance saved for '.$request->date.'.');
+        $label = now()->parse($request->date)->format('d M Y');
+        $message = $hadExisting
+            ? 'Attendance updated for '.$label.'.'
+            : 'Attendance saved for '.$label.'.';
+
+        return redirect()
+            ->route('teacher-class-attendance', ['class' => $class, 'date' => $request->date])
+            ->with('message_success', $message);
     }
 }

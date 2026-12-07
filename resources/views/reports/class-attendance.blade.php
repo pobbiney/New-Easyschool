@@ -2,7 +2,7 @@
     $pageName = 'reports';
     $subpageName = $report['url'];
     $query = request()->query();
-    $mix = $report['mix'] ?? ['total' => 0, 'present' => 0, 'absent' => 0, 'late' => 0, 'excused' => 0, 'rate' => 0];
+    $mix = $report['mix'] ?? ['total' => 0, 'records' => 0, 'present' => 0, 'absent' => 0, 'late' => 0, 'excused' => 0, 'holiday' => 0, 'rate' => 0];
     $pct = fn (int $n) => $mix['total'] ? round(($n / $mix['total']) * 100) : 0;
     $groups = collect($report['rows'])->groupBy('date');
 @endphp
@@ -19,11 +19,13 @@
     .att-mix-absent { background: linear-gradient(90deg, #fb7185, #e11d48); }
     .att-mix-late { background: linear-gradient(90deg, #fbbf24, #d97706); }
     .att-mix-excused { background: linear-gradient(90deg, #a78bfa, #7c3aed); }
+    .att-mix-holiday { background: linear-gradient(90deg, #38bdf8, #0284c7); }
     .att-mix-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: 12px; font-weight: 700; }
     .att-mix-legend .present { color: #15803d; }
     .att-mix-legend .late { color: #b45309; }
     .att-mix-legend .excused { color: #6d28d9; }
     .att-mix-legend .absent { color: #be123c; }
+    .att-mix-legend .holiday { color: #0369a1; }
     .att-group-head {
         background: linear-gradient(90deg, #e0e7ff, #ccfbf1);
         padding: 10px 24px; font-size: 12px; font-weight: 800; color: #3730a3;
@@ -33,10 +35,12 @@
     .att-pill-absent { background: linear-gradient(135deg, #f43f5e, #be123c); }
     .att-pill-late { background: linear-gradient(135deg, #f59e0b, #d97706); }
     .att-pill-excused { background: linear-gradient(135deg, #818cf8, #6d28d9); }
+    .att-pill-holiday { background: linear-gradient(135deg, #38bdf8, #0284c7); }
     .att-row-present { background: #f0fdf4; }
     .att-row-absent { background: #fff1f2; }
     .att-row-late { background: #fffbeb; }
     .att-row-excused { background: #eef2ff; }
+    .att-row-holiday { background: #f0f9ff; }
 </style>
 @endsection
 
@@ -58,7 +62,7 @@
         <div>
             <div class="rpt-hero-title">Daily class register</div>
             <p class="text-sm text-secondary-light mb-0" style="max-width:620px;">
-                Present, absent, late, and excused marks across classes. Use the filters, then export for parents, inspectors, or the office file.
+                Present, absent, late, excused, and holiday marks across classes. Holidays are excluded from attendance rates. Use the filters, then export for parents, inspectors, or the office file.
             </p>
             <div class="rpt-hero-tags">
                 <span class="rpt-hero-tag att-tag-present"><i class="ri-checkbox-circle-line"></i> Present {{ $pct($mix['present']) }}%</span>
@@ -76,7 +80,8 @@
                         <div class="rpt-kpi-icon bg-primary-600"><i class="ri-file-list-3-line"></i></div>
                         <p class="fw-medium text-primary-light mb-0">Records</p>
                     </div>
-                    <h4 class="mb-0 fw-bold">{{ number_format($mix['total']) }}</h4>
+                    <h4 class="mb-0 fw-bold">{{ number_format($mix['records'] ?? $mix['total']) }}</h4>
+                    <p class="fw-medium text-sm text-primary-light mt-8 mb-0">{{ number_format($mix['holiday'] ?? 0) }} holiday (not counted)</p>
                 </div>
             </div>
         </div>
@@ -88,7 +93,7 @@
                         <p class="fw-medium text-primary-light mb-0">Present</p>
                     </div>
                     <h4 class="mb-0 fw-bold">{{ number_format($mix['present']) }}</h4>
-                    <p class="fw-medium text-sm text-primary-light mt-8 mb-0">{{ $pct($mix['present']) }}% of marks</p>
+                    <p class="fw-medium text-sm text-primary-light mt-8 mb-0">{{ $pct($mix['present']) }}% of school days</p>
                 </div>
             </div>
         </div>
@@ -100,7 +105,7 @@
                         <p class="fw-medium text-primary-light mb-0">Absent</p>
                     </div>
                     <h4 class="mb-0 fw-bold">{{ number_format($mix['absent']) }}</h4>
-                    <p class="fw-medium text-sm text-primary-light mt-8 mb-0">{{ $pct($mix['absent']) }}% of marks</p>
+                    <p class="fw-medium text-sm text-primary-light mt-8 mb-0">{{ $pct($mix['absent']) }}% of school days</p>
                 </div>
             </div>
         </div>
@@ -112,7 +117,7 @@
                         <p class="fw-medium text-primary-light mb-0">Late</p>
                     </div>
                     <h4 class="mb-0 fw-bold">{{ number_format($mix['late']) }}</h4>
-                    <p class="fw-medium text-sm text-primary-light mt-8 mb-0">{{ $pct($mix['late']) }}% of marks</p>
+                    <p class="fw-medium text-sm text-primary-light mt-8 mb-0">{{ $pct($mix['late']) }}% of school days</p>
                 </div>
             </div>
         </div>
@@ -124,7 +129,7 @@
                         <p class="fw-medium text-primary-light mb-0">Excused</p>
                     </div>
                     <h4 class="mb-0 fw-bold">{{ number_format($mix['excused']) }}</h4>
-                    <p class="fw-medium text-sm text-primary-light mt-8 mb-0">{{ $pct($mix['excused']) }}% of marks</p>
+                    <p class="fw-medium text-sm text-primary-light mt-8 mb-0">{{ $pct($mix['excused']) }}% of school days</p>
                 </div>
             </div>
         </div>
