@@ -412,8 +412,6 @@
     use App\Support\MediaUrl;
 
     $subjectRows = collect($report['subject_grades']);
-    $minSubjectRows = 9;
-    $emptyRows = max(0, $minSubjectRows - $subjectRows->count());
     $attendancePresent = $report['attendance']['present'] ?? 0;
     $attendanceTotal = $report['attendance']['total_days'] ?? 0;
     $studentPhotoUrl = MediaUrl::resolve($report['student']->picture ?? null);
@@ -563,7 +561,7 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach($subjectRows as $subject)
+                @forelse($subjectRows as $subject)
                 <tr>
                     <td class="subject-name">{{ $subject['course_name'] }}</td>
                     <td>{{ $subject['class_score'] !== null ? $subject['class_score'] : '' }}</td>
@@ -572,18 +570,13 @@
                     <td>{{ $subject['position'] ?? '' }}</td>
                     <td>{{ $subject['remark'] ?? '' }}</td>
                 </tr>
-                @endforeach
-
-                @for($i = 0; $i < $emptyRows; $i++)
+                @empty
                 <tr>
-                    <td class="subject-name">&nbsp;</td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
+                    <td colspan="6" style="padding:12px;text-align:center;">
+                        No subjects registered for this class in the selected academic period.
+                    </td>
                 </tr>
-                @endfor
+                @endforelse
             </tbody>
         </table>
     </div>

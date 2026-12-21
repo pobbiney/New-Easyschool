@@ -7,6 +7,8 @@ use App\Models\AcademicTerm;
 use App\Models\AssessmentType;
 use App\Models\ClassAttendance;
 use App\Models\ClassCourseAssessmentMark;
+use App\Models\Course;
+use App\Models\CourseRegistration;
 use App\Models\SchoolClass;
 use App\Models\Student;
 use App\Models\StudentPromotionLog;
@@ -58,11 +60,28 @@ class GradebookService
             ->orderBy('firstname')
             ->get();
 
-        $byCourse = $assessments->groupBy(fn ($a) => $a->course_id ?? 0);
+        $registeredCourses = CourseRegistration::query()
+            ->with('course')
+            ->where('school_class_id', $classId)
+            ->where('academic_year_id', $yearId)
+            ->where('academic_term_id', $termId)
+            ->get()
+            ->map(fn (CourseRegistration $registration) => $registration->course)
+            ->filter(fn (?Course $course) => $course && strcasecmp((string) $course->status, 'Active') === 0)
+            ->unique('id')
+            ->sortBy('name', SORT_NATURAL | SORT_FLAG_CASE)
+            ->values();
 
-        $courseSummaries = $byCourse->map(function (Collection $courseAssessments, $courseId) use ($students, $assessmentTypes, $marksByCourse) {
-            $course = $courseId ? $courseAssessments->first()->course : null;
-            $courseMarks = collect($marksByCourse->get((int) $courseId, collect()))->keyBy('assessment_type_id');
+        $registeredCourseIds = $registeredCourses->pluck('id')->all();
+        $assessments = $assessments
+            ->filter(fn (AcademicAssessment $assessment) => in_array((int) $assessment->course_id, $registeredCourseIds, true))
+            ->values();
+
+        $byCourse = $assessments->groupBy(fn ($assessment) => (int) $assessment->course_id);
+
+        $courseSummaries = $registeredCourses->map(function (Course $course) use ($byCourse, $students, $assessmentTypes, $marksByCourse) {
+            $courseAssessments = collect($byCourse->get($course->id, collect()));
+            $courseMarks = collect($marksByCourse->get($course->id, collect()))->keyBy('assessment_type_id');
 
             $typeColumns = $this->buildTypeColumns($courseAssessments, $assessmentTypes, $courseMarks);
 
@@ -89,7 +108,7 @@ class GradebookService
 
             return [
                 'course' => $course,
-                'course_name' => $course?->name ?? 'Homeroom Activities',
+                'course_name' => $course->name,
                 'type_columns' => $typeColumns,
                 'assessments' => $courseAssessments,
                 'students' => $studentRows,
