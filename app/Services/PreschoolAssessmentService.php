@@ -21,12 +21,8 @@ class PreschoolAssessmentService
     public function isPreschoolClass(SchoolClass $schoolClass): bool
     {
         $schoolClass->loadMissing('category');
-        $categoryName = strtoupper(trim((string) $schoolClass->category?->name));
 
-        return $categoryName !== '' && (
-            str_starts_with($categoryName, 'PRE SCHOOL')
-            || str_starts_with($categoryName, 'PRESCHOOL')
-        );
+        return strcasecmp(trim((string) $schoolClass->category?->name), self::CLASS_CATEGORY) === 0;
     }
 
     public function coursesForAssessment(
