@@ -26,6 +26,11 @@
 @section('css')
 <style>
     .print-sheet--terminal::before { display: none; }
-    .print-sheet--terminal { box-shadow: none; border-radius: 0; }
+    .print-sheet--terminal {
+        box-shadow: none;
+        border-radius: 0;
+        max-width: 210mm;
+        background: transparent;
+    }
 </style>
 @endsection

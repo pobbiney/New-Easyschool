@@ -9,6 +9,12 @@
         font-size: 13px;
         line-height: 1.35;
         background: #fff;
+        display: flex;
+        flex-direction: column;
+        box-sizing: border-box;
+        width: 210mm;
+        max-width: 100%;
+        min-height: 297mm;
     }
 
     .terminal-report__header {
@@ -16,7 +22,8 @@
         grid-template-columns: 95px 1fr 95px;
         gap: 12px;
         align-items: start;
-        padding: 14px 16px 10px;
+        padding: 18px 16px 10px;
+        flex: 0 0 auto;
     }
 
     .terminal-report__photo,
@@ -117,12 +124,21 @@
         padding: 0 4px 1px;
     }
 
+    .terminal-report__banner,
+    .terminal-report__info {
+        flex: 0 0 auto;
+    }
+
     .terminal-report__table-wrap {
         padding: 0 16px 10px;
+        flex: 1 1 auto;
+        display: flex;
+        min-height: 0;
     }
 
     .terminal-report__table {
         width: 100%;
+        height: 100%;
         border-collapse: collapse;
         table-layout: fixed;
     }
@@ -215,6 +231,8 @@
 
     .terminal-report__footer {
         padding: 6px 16px 16px;
+        flex: 0 0 auto;
+        margin-top: auto;
     }
 
     .terminal-report__footer-row {
@@ -238,20 +256,105 @@
         min-width: 200px;
     }
 
+    .terminal-report__grading {
+        margin-top: 56px;
+    }
+
+    .terminal-report__grading-title {
+        margin: 0 0 6px;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+    }
+
+    .terminal-report__grading-table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+    }
+
+    .terminal-report__grading-table th,
+    .terminal-report__grading-table td {
+        border: 1px solid #000;
+        text-align: left;
+        vertical-align: middle;
+        padding: 4px 8px;
+        font-size: 12px;
+        font-weight: 700;
+        height: 24px;
+    }
+
+    .terminal-report__grading-table th {
+        background: #fff;
+        color: #000;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+    }
+
+    .terminal-report__grading-table th:nth-child(1),
+    .terminal-report__grading-table td:nth-child(1) {
+        width: 22%;
+    }
+
+    .terminal-report__grading-table th:nth-child(2),
+    .terminal-report__grading-table td:nth-child(2) {
+        width: 28%;
+    }
+
+    .terminal-report__signatures {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 32px;
+        margin-top: 28px;
+        padding: 0 8px 4px;
+    }
+
+    .terminal-report__sign-block {
+        width: 38%;
+        text-align: center;
+    }
+
+    .terminal-report__sign-line {
+        display: block;
+        width: 100%;
+        min-height: 78px;
+        border-bottom: 1.5px solid #000;
+        margin-bottom: 6px;
+    }
+
+    .terminal-report__sign-label {
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
     @media print {
         @page {
             size: A4 portrait;
-            margin: 5mm;
+            margin: 6mm;
         }
 
         .terminal-report {
             border-width: 2px;
             width: 100%;
+            height: 285mm;
+            min-height: 285mm;
             zoom: var(--terminal-report-print-scale, 1);
             break-inside: avoid;
             page-break-inside: avoid;
+            break-after: page;
+            page-break-after: always;
             -webkit-print-color-adjust: exact;
             print-color-adjust: exact;
+        }
+
+        .terminal-report:last-child {
+            break-after: auto;
+            page-break-after: auto;
         }
 
         .print-sheet .report-card-page + .report-card-page {
@@ -259,69 +362,39 @@
         }
 
         .terminal-report__header {
-            grid-template-columns: 82px 1fr 82px;
-            gap: 10px;
-            padding: 9px 12px 7px;
+            grid-template-columns: 95px 1fr 95px;
+            gap: 12px;
+            padding: 16px 16px 10px;
         }
 
         .terminal-report__photo,
         .terminal-report__logo {
-            width: 82px;
-            height: 82px;
-        }
-
-        .terminal-report__school-name {
-            margin-bottom: 3px;
-            font-size: 16px;
-        }
-
-        .terminal-report__school-meta {
-            font-size: 11px;
-            line-height: 1.2;
-        }
-
-        .terminal-report__banner {
-            padding: 5px 10px;
-        }
-
-        .terminal-report__info {
-            padding: 7px 12px 5px;
-        }
-
-        .terminal-report__info-row {
-            margin-bottom: 5px;
-        }
-
-        .terminal-report__value {
-            min-height: 15px;
+            width: 95px;
+            height: 95px;
         }
 
         .terminal-report__table-wrap {
-            padding: 0 12px 6px;
-        }
-
-        .terminal-report__table th,
-        .terminal-report__table td {
-            padding-top: 3px;
-            padding-bottom: 3px;
+            padding: 0 16px 8px;
         }
 
         .terminal-report__table td {
-            height: 22px;
-        }
-
-        .terminal-report__development-category td {
-            height: 22px;
-            padding-top: 3px;
-            padding-bottom: 3px;
+            height: auto;
         }
 
         .terminal-report__footer {
-            padding: 4px 12px 8px;
+            padding: 8px 16px 14px;
         }
 
-        .terminal-report__footer-row {
-            margin-bottom: 6px;
+        .terminal-report__grading {
+            margin-top: 28px;
+        }
+
+        .terminal-report__signatures {
+            margin-top: 24px;
+        }
+
+        .terminal-report__sign-line {
+            min-height: 72px;
         }
 
         .terminal-report__banner,
@@ -345,6 +418,14 @@
     $attendanceTotal = $report['attendance']['total_days'] ?? 0;
     $studentPhotoUrl = MediaUrl::resolve($report['student']->picture ?? null);
     $schoolLogoUrl = $school?->logoUrl() ?: asset(\App\Models\SchoolSetting::dummyLogoPath());
+    $gradingSchemes = collect($gradingSchemes ?? \App\Models\GradingScheme::query()->orderByDesc('min_percentage')->get());
+    $formatGradeBound = function ($value): string {
+        $number = (float) $value;
+
+        return fmod($number, 1.0) === 0.0
+            ? (string) (int) $number
+            : rtrim(rtrim(number_format($number, 2, '.', ''), '0'), '.');
+    };
 @endphp
 
 <div class="terminal-report report-card-page" @if(!empty($withPageBreak)) style="page-break-after: always;" @endif>
@@ -544,9 +625,39 @@
             <span class="terminal-report__value terminal-report__value--wide">{{ $report['class_teacher_remark'] ?? '' }}</span>
         </div>
 
-        <div class="terminal-report__footer-row">
-            <span class="terminal-report__label">Headteacher's Signature:</span>
-            <span class="terminal-report__value terminal-report__value--wide">{{ $report['headteacher_signature'] ?? '' }}</span>
+        @if($gradingSchemes->isNotEmpty())
+        <div class="terminal-report__grading">
+            <h2 class="terminal-report__grading-title">GRADING SYSTEM</h2>
+            <table class="terminal-report__grading-table">
+                <thead>
+                    <tr>
+                        <th>GRADE</th>
+                        <th>SCORE RANGE</th>
+                        <th>REMARK</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($gradingSchemes as $scheme)
+                    <tr>
+                        <td>{{ $scheme->letter_grade }}</td>
+                        <td>{{ $formatGradeBound($scheme->min_percentage) }} - {{ $formatGradeBound($scheme->max_percentage) }}</td>
+                        <td>{{ $scheme->remark ?: '' }}</td>
+                    </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+        @endif
+
+        <div class="terminal-report__signatures">
+            <div class="terminal-report__sign-block">
+                <span class="terminal-report__sign-line"></span>
+                <span class="terminal-report__sign-label">Class Teacher Signature</span>
+            </div>
+            <div class="terminal-report__sign-block">
+                <span class="terminal-report__sign-line"></span>
+                <span class="terminal-report__sign-label">Head Teacher Signature</span>
+            </div>
         </div>
     </div>
 </div>
@@ -563,18 +674,26 @@
 
             var pageRuler = document.createElement('div');
             pageRuler.setAttribute('aria-hidden', 'true');
-            pageRuler.style.cssText = 'position:absolute;left:-10000px;top:0;width:1px;height:287mm;visibility:hidden;pointer-events:none;';
+            pageRuler.style.cssText = 'position:absolute;left:-10000px;top:0;width:1px;height:285mm;visibility:hidden;pointer-events:none;';
             document.body.appendChild(pageRuler);
 
             // Leave a small buffer for browser print rounding and the report border.
-            var printableHeight = pageRuler.getBoundingClientRect().height * 0.985;
+            var printableHeight = pageRuler.getBoundingClientRect().height;
 
             reports.forEach(function (report) {
                 report.style.setProperty('--terminal-report-print-scale', '1');
-                var reportHeight = report.getBoundingClientRect().height;
+                report.style.height = printableHeight + 'px';
+                report.style.minHeight = printableHeight + 'px';
+
+                var reportHeight = report.scrollHeight;
                 var scale = reportHeight > printableHeight
                     ? printableHeight / reportHeight
                     : 1;
+
+                if (scale < 1) {
+                    report.style.height = 'auto';
+                    report.style.minHeight = '0';
+                }
 
                 report.style.setProperty('--terminal-report-print-scale', scale.toFixed(4));
             });
@@ -585,6 +704,8 @@
         function resetTerminalReportScale() {
             document.querySelectorAll('.terminal-report').forEach(function (report) {
                 report.style.removeProperty('--terminal-report-print-scale');
+                report.style.removeProperty('height');
+                report.style.removeProperty('min-height');
             });
         }
 
