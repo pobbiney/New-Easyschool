@@ -404,6 +404,252 @@
             -webkit-print-color-adjust: exact;
             print-color-adjust: exact;
         }
+
+        .terminal-report--preschool {
+            height: 285mm;
+            min-height: 285mm;
+            max-height: 285mm;
+            overflow: hidden;
+        }
+
+        .terminal-report--preschool .terminal-report__header {
+            grid-template-columns: 70px 1fr 70px;
+            gap: 8px;
+            padding: 8px 12px 4px;
+        }
+
+        .terminal-report--preschool .terminal-report__photo,
+        .terminal-report--preschool .terminal-report__logo {
+            width: 70px;
+            height: 70px;
+        }
+
+        .terminal-report--preschool .terminal-report__school-name {
+            margin-bottom: 3px;
+            font-size: 15px;
+        }
+
+        .terminal-report--preschool .terminal-report__school-meta {
+            font-size: 10px;
+            line-height: 1.2;
+        }
+
+        .terminal-report--preschool .terminal-report__banner {
+            font-size: 12px;
+            padding: 4px 10px;
+        }
+
+        .terminal-report--preschool .terminal-report__info {
+            padding: 6px 12px 4px;
+        }
+
+        .terminal-report--preschool .terminal-report__info-row {
+            gap: 4px 16px;
+            margin-bottom: 4px;
+        }
+
+        .terminal-report--preschool .terminal-report__label,
+        .terminal-report--preschool .terminal-report__value {
+            font-size: 10px;
+        }
+
+        .terminal-report--preschool .terminal-report__value {
+            min-height: 14px;
+        }
+
+        .terminal-report--preschool .terminal-report__table-wrap {
+            padding: 0 12px 4px;
+            flex: 1 1 auto;
+        }
+
+        .terminal-report--preschool .terminal-report__table {
+            height: 100%;
+        }
+
+        .terminal-report--preschool .terminal-report__table th,
+        .terminal-report--preschool .terminal-report__table td {
+            padding: 1px 3px;
+            font-size: 9px;
+            line-height: 1.15;
+            height: auto;
+        }
+
+        .terminal-report--preschool .terminal-report__development-table td.course-name,
+        .terminal-report--preschool .terminal-report__development-category td {
+            font-size: 9px;
+            height: auto;
+            padding: 2px 6px;
+        }
+
+        .terminal-report--preschool .terminal-report__rating {
+            width: 11px;
+            height: 11px;
+        }
+
+        .terminal-report--preschool .terminal-report__rating::after {
+            font-size: 10px;
+        }
+
+        .terminal-report--preschool .terminal-report__footer {
+            padding: 4px 12px 8px;
+        }
+
+        .terminal-report--preschool .terminal-report__footer-row {
+            margin-bottom: 4px;
+            gap: 6px;
+        }
+
+        .terminal-report--preschool .terminal-report__grading {
+            margin-top: 8px;
+        }
+
+        .terminal-report--preschool .terminal-report__grading-title {
+            margin-bottom: 3px;
+            font-size: 11px;
+        }
+
+        .terminal-report--preschool .terminal-report__grading-table th,
+        .terminal-report--preschool .terminal-report__grading-table td {
+            padding: 2px 6px;
+            font-size: 10px;
+            height: auto;
+        }
+
+        .terminal-report--preschool .terminal-report__signatures {
+            margin-top: 8px;
+            padding-bottom: 0;
+        }
+
+        .terminal-report--preschool .terminal-report__sign-line {
+            min-height: 40px;
+        }
+
+        .terminal-report--preschool .terminal-report__sign-label {
+            font-size: 10px;
+        }
+    }
+
+    body.terminal-report-print-fit .terminal-report--preschool {
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        overflow: visible;
+    }
+
+    body.terminal-report-print-fit .terminal-report--preschool .terminal-report__header {
+        grid-template-columns: 70px 1fr 70px;
+        gap: 8px;
+        padding: 8px 12px 4px;
+    }
+
+    body.terminal-report-print-fit .terminal-report--preschool .terminal-report__photo,
+    body.terminal-report-print-fit .terminal-report--preschool .terminal-report__logo {
+        width: 70px;
+        height: 70px;
+    }
+
+    body.terminal-report-print-fit .terminal-report--preschool .terminal-report__school-name {
+        margin-bottom: 3px;
+        font-size: 15px;
+    }
+
+    body.terminal-report-print-fit .terminal-report--preschool .terminal-report__school-meta {
+        font-size: 10px;
+        line-height: 1.2;
+    }
+
+    body.terminal-report-print-fit .terminal-report--preschool .terminal-report__banner {
+        font-size: 12px;
+        padding: 4px 10px;
+    }
+
+    body.terminal-report-print-fit .terminal-report--preschool .terminal-report__info {
+        padding: 6px 12px 4px;
+    }
+
+    body.terminal-report-print-fit .terminal-report--preschool .terminal-report__info-row {
+        gap: 4px 16px;
+        margin-bottom: 4px;
+    }
+
+    body.terminal-report-print-fit .terminal-report--preschool .terminal-report__label,
+    body.terminal-report-print-fit .terminal-report--preschool .terminal-report__value {
+        font-size: 10px;
+    }
+
+    body.terminal-report-print-fit .terminal-report--preschool .terminal-report__value {
+        min-height: 14px;
+    }
+
+    body.terminal-report-print-fit .terminal-report--preschool .terminal-report__table-wrap {
+        padding: 0 12px 4px;
+        flex: 1 1 auto;
+    }
+
+    body.terminal-report-print-fit .terminal-report--preschool .terminal-report__table {
+        height: 100%;
+    }
+
+    body.terminal-report-print-fit .terminal-report--preschool .terminal-report__table th,
+    body.terminal-report-print-fit .terminal-report--preschool .terminal-report__table td {
+        padding: 1px 3px;
+        font-size: 9px;
+        line-height: 1.15;
+        height: auto;
+    }
+
+    body.terminal-report-print-fit .terminal-report--preschool .terminal-report__development-table td.course-name,
+    body.terminal-report-print-fit .terminal-report--preschool .terminal-report__development-category td {
+        font-size: 9px;
+        height: auto;
+        padding: 2px 6px;
+    }
+
+    body.terminal-report-print-fit .terminal-report--preschool .terminal-report__rating {
+        width: 11px;
+        height: 11px;
+    }
+
+    body.terminal-report-print-fit .terminal-report--preschool .terminal-report__rating::after {
+        font-size: 10px;
+    }
+
+    body.terminal-report-print-fit .terminal-report--preschool .terminal-report__footer {
+        padding: 4px 12px 8px;
+    }
+
+    body.terminal-report-print-fit .terminal-report--preschool .terminal-report__footer-row {
+        margin-bottom: 4px;
+        gap: 6px;
+    }
+
+    body.terminal-report-print-fit .terminal-report--preschool .terminal-report__grading {
+        margin-top: 8px;
+    }
+
+    body.terminal-report-print-fit .terminal-report--preschool .terminal-report__grading-title {
+        margin-bottom: 3px;
+        font-size: 11px;
+    }
+
+    body.terminal-report-print-fit .terminal-report--preschool .terminal-report__grading-table th,
+    body.terminal-report-print-fit .terminal-report--preschool .terminal-report__grading-table td {
+        padding: 2px 6px;
+        font-size: 10px;
+        height: auto;
+    }
+
+    body.terminal-report-print-fit .terminal-report--preschool .terminal-report__signatures {
+        margin-top: 8px;
+        padding-bottom: 0;
+    }
+
+    body.terminal-report-print-fit .terminal-report--preschool .terminal-report__sign-line {
+        min-height: 40px;
+    }
+
+    body.terminal-report-print-fit .terminal-report--preschool .terminal-report__sign-label {
+        font-size: 10px;
     }
 </style>
 @endonce
@@ -426,7 +672,7 @@
     };
 @endphp
 
-<div class="terminal-report report-card-page" @if(!empty($withPageBreak)) style="page-break-after: always;" @endif>
+<div class="terminal-report report-card-page{{ !empty($report['is_preschool']) ? ' terminal-report--preschool' : '' }}" @if(!empty($withPageBreak)) style="page-break-after: always;" @endif>
     <div class="terminal-report__header">
         <div class="terminal-report__photo">
             @if($studentPhotoUrl)
@@ -672,11 +918,13 @@
 
             // Leave a small buffer for browser print rounding and the report border.
             var printableHeight = pageRuler.getBoundingClientRect().height;
+            document.body.classList.add('terminal-report-print-fit');
 
             reports.forEach(function (report) {
                 report.style.setProperty('--terminal-report-print-scale', '1');
-                report.style.height = printableHeight + 'px';
-                report.style.minHeight = printableHeight + 'px';
+                report.style.height = 'auto';
+                report.style.minHeight = '0';
+                report.style.maxHeight = 'none';
 
                 var reportHeight = report.scrollHeight;
                 var scale = reportHeight > printableHeight
@@ -686,6 +934,11 @@
                 if (scale < 1) {
                     report.style.height = 'auto';
                     report.style.minHeight = '0';
+                    report.style.maxHeight = 'none';
+                } else {
+                    report.style.height = printableHeight + 'px';
+                    report.style.minHeight = printableHeight + 'px';
+                    report.style.maxHeight = printableHeight + 'px';
                 }
 
                 report.style.setProperty('--terminal-report-print-scale', scale.toFixed(4));
@@ -695,10 +948,12 @@
         }
 
         function resetTerminalReportScale() {
+            document.body.classList.remove('terminal-report-print-fit');
             document.querySelectorAll('.terminal-report').forEach(function (report) {
                 report.style.removeProperty('--terminal-report-print-scale');
                 report.style.removeProperty('height');
                 report.style.removeProperty('min-height');
+                report.style.removeProperty('max-height');
             });
         }
 
