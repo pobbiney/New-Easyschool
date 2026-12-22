@@ -237,11 +237,11 @@ class StudentBillController extends Controller
             ->orderBy('id')
             ->get();
 
-        $compulsoryBills = $bills
-            ->filter(fn (StudentBill $bill) => (bool) $bill->billingItem?->is_compulsory)
-            ->values();
         $optionalBills = $bills
-            ->reject(fn (StudentBill $bill) => (bool) $bill->billingItem?->is_compulsory)
+            ->filter(fn (StudentBill $bill) => $bill->isFeedingFee())
+            ->values();
+        $compulsoryBills = $bills
+            ->reject(fn (StudentBill $bill) => $bill->isFeedingFee())
             ->values();
         $arrears = $this->previousArrears($student->id, $yearId, $termId);
 

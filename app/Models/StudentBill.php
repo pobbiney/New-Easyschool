@@ -41,6 +41,23 @@ class StudentBill extends Model
         return $this->belongsTo(BillingItem::class, 'billing_item_id');
     }
 
+    public function isFeedingFee(): bool
+    {
+        return $this->financial_category === BillingItem::FINANCIAL_CATEGORY_FEEDING_FEE
+            || $this->billingItem?->financial_category === BillingItem::FINANCIAL_CATEGORY_FEEDING_FEE;
+    }
+
+    public function printItemName(): string
+    {
+        $name = trim((string) ($this->billingItem?->name ?? ''));
+
+        if ($name !== '') {
+            return $name;
+        }
+
+        return $this->isFeedingFee() ? 'Feeding Fee' : 'School Fee';
+    }
+
     public function academicYear()
     {
         return $this->belongsTo(AcademicYear::class, 'academic_year_id');

@@ -6,8 +6,8 @@
     $invoiceToAddress = $student->guardian_address ?: $student->current_address;
     $invoiceToPhone = $student->guardian_phone ?: ($student->phone ?: $school->phone);
     $invoiceToEmail = $student->guardian_email ?: ($student->email ?: $school->email);
-    $compulsoryBills = $compulsoryBills ?? $bills->filter(fn ($bill) => (bool) $bill->billingItem?->is_compulsory)->values();
-    $optionalBills = $optionalBills ?? $bills->reject(fn ($bill) => (bool) $bill->billingItem?->is_compulsory)->values();
+    $optionalBills = $optionalBills ?? $bills->filter(fn ($bill) => $bill->isFeedingFee())->values();
+    $compulsoryBills = $compulsoryBills ?? $bills->reject(fn ($bill) => $bill->isFeedingFee())->values();
     $arrears = $arrears ?? collect();
     $compulsoryDue = (float) ($summary['compulsory_due'] ?? $compulsoryBills->sum('amount_due'));
     $optionalDue = (float) ($summary['optional_due'] ?? $optionalBills->sum('amount_due'));
@@ -407,7 +407,7 @@
 
         @foreach([
             ['title' => 'Compulsory bills', 'rows' => $compulsoryBills, 'total' => $compulsoryDue, 'empty' => 'No compulsory bills for this period.'],
-            ['title' => 'Other Bills', 'rows' => $optionalBills, 'total' => $optionalDue, 'empty' => 'No other bills for this period.'],
+            ['title' => 'Other Bills', 'rows' => $optionalBills, 'total' => $optionalDue, 'empty' => 'No feeding fee for this period.'],
         ] as $group)
             <h3 class="fee-receipt-section">{{ $group['title'] }}</h3>
             <table class="fee-receipt-table">
@@ -422,7 +422,7 @@
                     @forelse($group['rows'] as $index => $bill)
                         <tr>
                             <td>{{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}</td>
-                            <td>{{ $bill->billingItem?->name ?: 'Bill Item' }}</td>
+                            <td>{{ $bill->printItemName() }}</td>
                             <td>₵{{ number_format($bill->amount_due, 2) }}</td>
                         </tr>
                     @empty
@@ -458,7 +458,7 @@
                     @foreach($arrears as $index => $bill)
                         <tr>
                             <td>{{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}</td>
-                            <td>{{ $bill->billingItem?->name ?: 'Bill Item' }}</td>
+                            <td>{{ $bill->printItemName() }}</td>
                             <td>₵{{ number_format($bill->balance, 2) }}</td>
                         </tr>
                     @endforeach
