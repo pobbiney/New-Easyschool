@@ -244,13 +244,6 @@
         white-space: nowrap;
     }
 
-    .fee-receipt-table .fee-desc-sub {
-        display: block;
-        font-size: 11px;
-        color: var(--fr-muted);
-        margin-top: 2px;
-    }
-
     .fee-receipt-table tfoot td {
         padding: 10px 12px;
         border: 1px solid var(--fr-line);
@@ -414,7 +407,7 @@
 
         @foreach([
             ['title' => 'Compulsory bills', 'rows' => $compulsoryBills, 'total' => $compulsoryDue, 'empty' => 'No compulsory bills for this period.'],
-            ['title' => 'Non-compulsory bills', 'rows' => $optionalBills, 'total' => $optionalDue, 'empty' => 'No non-compulsory bills for this period.'],
+            ['title' => 'Other Bills', 'rows' => $optionalBills, 'total' => $optionalDue, 'empty' => 'No other bills for this period.'],
         ] as $group)
             <h3 class="fee-receipt-section">{{ $group['title'] }}</h3>
             <table class="fee-receipt-table">
@@ -427,15 +420,9 @@
                 </thead>
                 <tbody>
                     @forelse($group['rows'] as $index => $bill)
-                        @php
-                            $period = collect([$bill->setup?->academicTerm?->name, $bill->setup?->academicYear?->name])->filter()->join(' · ');
-                        @endphp
                         <tr>
                             <td>{{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}</td>
-                            <td>
-                                {{ $bill->billingItem?->name ?: 'Bill Item' }}
-                                <span class="fee-desc-sub">@if($period){{ $period }} · @endif Balance: ₵{{ number_format($bill->balance, 2) }} · {{ $bill->status }}</span>
-                            </td>
+                            <td>{{ $bill->billingItem?->name ?: 'Bill Item' }}</td>
                             <td>₵{{ number_format($bill->amount_due, 2) }}</td>
                         </tr>
                     @empty
@@ -469,18 +456,9 @@
                 </thead>
                 <tbody>
                     @foreach($arrears as $index => $bill)
-                        @php
-                            $period = collect([
-                                $bill->academicTerm?->name ?? $bill->setup?->academicTerm?->name,
-                                $bill->academicYear?->name ?? $bill->setup?->academicYear?->name,
-                            ])->filter()->join(' · ');
-                        @endphp
                         <tr>
                             <td>{{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}</td>
-                            <td>
-                                {{ $bill->billingItem?->name ?: 'Bill Item' }}
-                                <span class="fee-desc-sub">{{ $period ?: 'Previous term' }} · Outstanding</span>
-                            </td>
+                            <td>{{ $bill->billingItem?->name ?: 'Bill Item' }}</td>
                             <td>₵{{ number_format($bill->balance, 2) }}</td>
                         </tr>
                     @endforeach
@@ -498,21 +476,14 @@
             <div>
                 <div class="fee-receipt-payment-box">
                     <strong>Payment Information</strong>
-                    @if(!empty($school->name))
-                        Pay fees to <strong>{{ $school->name }}</strong><br>
-                    @endif
-                    @if(!empty($school->phone))
-                        Phone: {{ $school->phone }}<br>
-                    @endif
-                    @if(!empty($school->email))
-                        Email: {{ $school->email }}<br>
-                    @endif
-                    @if(!empty($school->website))
-                        Website: {{ $school->website }}<br>
-                    @endif
-                    @if(!empty($school->address))
-                        Address: {{ $school->address }}
-                    @endif
+                    Pay School Fees to this Bank.<br>
+                    Bank Name: GCB<br>
+                    Account No: 2161180003541<br>
+                    Account Name: A Child's Place Montessori<br>
+                    <br>
+                    Pay Feeding Fees to this Mobile Number<br>
+                    MoMo No: 0598543928<br>
+                    MoMo Name: A Child's Place School
                 </div>
 
                 <div class="fee-receipt-terms" style="margin-top:16px;">
@@ -531,7 +502,7 @@
                     <span>₵{{ number_format($compulsoryDue, 2) }}</span>
                 </div>
                 <div class="fee-receipt-summary-row">
-                    <span>Non-compulsory bills</span>
+                    <span>Other Bills</span>
                     <span>₵{{ number_format($optionalDue, 2) }}</span>
                 </div>
                 @if($amountPaid > 0)
