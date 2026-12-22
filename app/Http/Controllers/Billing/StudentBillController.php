@@ -315,8 +315,25 @@ class StudentBillController extends Controller
         return Student::query()
             ->with(['schoolClass.category', 'academicYear', 'academicTerm'])
             ->where('status', 'Active')
-            ->when($termId, fn ($q, $v) => $q->where('academic_term_id', $v))
-            ->when($yearId, fn ($q, $v) => $q->where('academic_year_id', $v))
+            ->when($yearId || $termId, function ($query) use ($yearId, $termId) {
+                $query->where(function ($periodQuery) use ($yearId, $termId) {
+                    $periodQuery->where(function ($enrolledQuery) use ($yearId, $termId) {
+                        if ($yearId) {
+                            $enrolledQuery->where('academic_year_id', $yearId);
+                        }
+                        if ($termId) {
+                            $enrolledQuery->where('academic_term_id', $termId);
+                        }
+                    })->orWhereHas('studentBills', function ($billQuery) use ($yearId, $termId) {
+                        if ($yearId) {
+                            $billQuery->where('academic_year_id', $yearId);
+                        }
+                        if ($termId) {
+                            $billQuery->where('academic_term_id', $termId);
+                        }
+                    });
+                });
+            })
             ->when($request->class_category_id, function ($q, $v) {
                 $q->whereHas('schoolClass', fn ($classQuery) => $classQuery->where('class_category_id', $v));
             })

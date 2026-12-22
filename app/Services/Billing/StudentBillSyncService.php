@@ -181,10 +181,11 @@ class StudentBillSyncService
 
     private function matchingStudents(CategoryBillSetup $setup): Collection
     {
+        // Bill the students currently in this category, even if their enrollment
+        // record is still on an earlier year or term. The created bills keep the
+        // setup year and term, so next-term charges can be prepared before rollover.
         return Student::query()
             ->where('status', 'Active')
-            ->where('academic_year_id', $setup->academic_year_id)
-            ->where('academic_term_id', $setup->academic_term_id)
             ->whereHas('schoolClass', function ($query) use ($setup) {
                 $query->where('class_category_id', $setup->class_category_id);
             })

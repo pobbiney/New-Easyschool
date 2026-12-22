@@ -127,6 +127,91 @@ class TermlyFeedingFeeSetupTest extends TestCase
         ]);
     }
 
+    public function test_future_term_setup_bills_students_still_enrolled_in_current_term(): void
+    {
+        [$schoolFees, $feedingFee] = $this->billingItems();
+        $termOneSetup = $this->makeSetup(1, 1);
+        $this->setupItem($termOneSetup, $schoolFees, 500);
+        $this->setupItem($termOneSetup, $feedingFee, 100);
+
+        $student = Student::create([
+            'student_id' => 'TEST-002',
+            'firstname' => 'Current',
+            'surname' => 'Student',
+            'status' => 'Active',
+            'school_class_id' => 1,
+            'academic_year_id' => 1,
+            'academic_term_id' => 1,
+        ]);
+        $inactiveStudent = Student::create([
+            'student_id' => 'TEST-003',
+            'firstname' => 'Inactive',
+            'surname' => 'Student',
+            'status' => 'Inactive',
+            'school_class_id' => 1,
+            'academic_year_id' => 1,
+            'academic_term_id' => 1,
+        ]);
+
+        $service = app(StudentBillSyncService::class);
+        $service->syncForSetup($termOneSetup);
+
+        $feedingBill = StudentBill::query()
+            ->where('student_id', $student->id)
+            ->where('billing_item_id', $feedingFee->id)
+            ->where('academic_term_id', 1)
+            ->firstOrFail();
+        $feedingBill->amount_paid = 40;
+        $feedingBill->refreshTotals();
+        $feedingBill->save();
+
+        $termTwoSetup = $this->makeSetup(1, 2);
+        $this->setupItem($termTwoSetup, $schoolFees, 525);
+        $this->setupItem($termTwoSetup, $feedingFee, 175);
+
+        $termTwoSync = $service->syncForSetup($termTwoSetup);
+        $repeatSync = $service->syncForSetup($termTwoSetup);
+        $student->refresh();
+        $feedingBill->refresh();
+
+        $this->assertSame(1, $termTwoSync['students_matched']);
+        $this->assertSame(2, $termTwoSync['bills_created']);
+        $this->assertSame(0, $repeatSync['bills_created']);
+        $this->assertSame(2, $repeatSync['bills_preserved']);
+        $this->assertSame(1, (int) $student->academic_term_id);
+        $this->assertSame('100.00', $feedingBill->amount_due);
+        $this->assertSame('40.00', $feedingBill->amount_paid);
+        $this->assertSame('60.00', $feedingBill->balance);
+        $this->assertDatabaseHas('student_bills', [
+            'student_id' => $student->id,
+            'billing_item_id' => $schoolFees->id,
+            'academic_year_id' => 1,
+            'academic_term_id' => 2,
+            'amount_due' => 525,
+            'amount_paid' => 0,
+        ]);
+        $this->assertDatabaseHas('student_bills', [
+            'student_id' => $student->id,
+            'billing_item_id' => $feedingFee->id,
+            'academic_year_id' => 1,
+            'academic_term_id' => 2,
+            'amount_due' => 175,
+            'amount_paid' => 0,
+        ]);
+        $this->assertDatabaseMissing('student_bills', [
+            'student_id' => $inactiveStudent->id,
+        ]);
+        $this->assertSame(4, StudentBill::count());
+
+        $student->update(['academic_term_id' => 2]);
+        $enrollmentSync = $service->syncForStudent($student->fresh(['schoolClass.category']));
+        $this->assertSame(0, $enrollmentSync['bills_created']);
+        $this->assertSame(2, $enrollmentSync['bills_preserved']);
+        $this->assertSame(4, StudentBill::count());
+        $feedingBill->refresh();
+        $this->assertSame('40.00', $feedingBill->amount_paid);
+    }
+
     private function billingItems(): array
     {
         $schoolFees = BillingItem::create([

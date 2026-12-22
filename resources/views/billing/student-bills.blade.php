@@ -491,6 +491,22 @@
 @section('scripts')
 <script>
     const billsUrl = @json(url('get-student-bills'));
+    const billPeriod = {
+        academic_year_id: @json($filters['academic_year_id'] ?? ''),
+        academic_term_id: @json($filters['academic_term_id'] ?? ''),
+    };
+
+    function billBreakdownUrl(id) {
+        const params = new URLSearchParams();
+        if (billPeriod.academic_year_id) {
+            params.set('academic_year_id', billPeriod.academic_year_id);
+        }
+        if (billPeriod.academic_term_id) {
+            params.set('academic_term_id', billPeriod.academic_term_id);
+        }
+        const query = params.toString();
+        return billsUrl + '/' + id + (query ? '?' + query : '');
+    }
 
     function bbmEsc(value) {
         return $('<div>').text(value ?? '').html();
@@ -621,7 +637,7 @@
         $('#billBreakdownContent').html(bbmLoadingHtml());
         showBillBreakdownModal();
 
-        $.get(billsUrl + '/' + id, function(data) {
+        $.get(billBreakdownUrl(id), function(data) {
             $('#billBreakdownContent').html(bbmRenderBreakdown(data));
         }).fail(function() {
             $('#billBreakdownContent').html(
